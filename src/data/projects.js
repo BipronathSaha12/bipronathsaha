@@ -180,5 +180,18 @@ export const projects = [
     color: "from-sky-500/20 to-blue-600/20",
     iconColor: "text-sky-500",
     featured: true
+  },
+  {
+    id: 15,
+    title: "VoltGrid",
+    description: "A full-stack electronics and hardware e-commerce platform built with Django 5, React 18, and PostgreSQL. Features server-side price enforcement, atomic inventory locking, idempotent Stripe webhook fulfillment, persistent cart history, and downloadable payment slips.",
+    category: "React / Django",
+    tech: ["React", "Django REST Framework", "Tailwind CSS", "PostgreSQL", "Stripe", "Vercel", "Render"],
+    github: "https://github.com/BipronathSaha12/voltgrid",
+    liveDemo: "https://voltgrid-murex.vercel.app/",
+    image: "/assets/img/projects/voltgrid.png",
+    color: "from-sky-500/20 to-blue-600/20",
+    iconColor: "text-sky-500",
+    featured: true
   }
 ];
