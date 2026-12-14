@@ -6,7 +6,7 @@ import { projects } from '../data/projects';
 const Projects = () => {
   const [filter, setFilter] = useState('All');
   
-  const categories = ['All', 'React / Django', 'React', 'Python', 'Arduino'];
+  const categories = ['All', 'React / Django', 'MERN', 'React', 'Python', 'Arduino'];
   
   const filteredProjects = projects.filter(project => {
     if (filter === 'All') return true;

@@ -193,5 +193,18 @@ export const projects = [
     color: "from-sky-500/20 to-blue-600/20",
     iconColor: "text-sky-500",
     featured: true
+  },
+  {
+    id: 16,
+    title: "MojoPizza",
+    description: "A full-stack MERN Stack pizza delivery and kitchen inventory web application featuring a 4-step custom pizza builder, Stripe checkout with atomic stock locking, Socket.io live order tracking, and an admin portal.",
+    category: "MERN / React",
+    tech: ["MongoDB", "Express.js", "React", "Node.js", "Tailwind CSS", "Stripe", "Socket.io"],
+    github: "https://github.com/BipronathSaha12/mojopizza",
+    liveDemo: "https://mojopizza.vercel.app/",
+    image: "/assets/img/projects/mojo.png",
+    color: "from-orange-500/20 to-red-600/20",
+    iconColor: "text-orange-500",
+    featured: true
   }
 ];
