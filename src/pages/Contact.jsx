@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub } from 'react-icons/fa';
+import { FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub } from '../components/Icons';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -9,7 +8,7 @@ const Contact = () => {
     subject: '',
     message: ''
   });
-  
+
   const [status, setStatus] = useState('');
 
   const handleChange = (e) => {
@@ -23,7 +22,7 @@ const Contact = () => {
     try {
       const response = await fetch("https://formsubmit.co/ajax/bipronathsaha@gmail.com", {
         method: "POST",
-        headers: { 
+        headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
@@ -52,26 +51,18 @@ const Contact = () => {
   return (
     <div className="pt-32 pb-20 bg-dark-900 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16 hero-reveal">
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             Get in <span className="text-primary-500">Touch</span>
           </h1>
           <p className="text-gray-400 max-w-2xl mx-auto">
             Have a project in mind or just want to say hi? Feel free to reach out!
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-12">
           {/* Contact Info */}
-          <motion.div 
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-          >
+          <div className="hero-reveal">
             <h2 className="text-2xl font-bold text-white mb-6">Contact Information</h2>
             <div className="space-y-6">
               <div className="flex items-start">
@@ -85,7 +76,7 @@ const Contact = () => {
                   </a>
                 </div>
               </div>
-              
+
               <div className="flex items-start">
                 <div className="w-12 h-12 bg-dark-800 rounded-lg flex items-center justify-center text-primary-500 shrink-0">
                   <FaMapMarkerAlt size={20} />
@@ -96,25 +87,20 @@ const Contact = () => {
                 </div>
               </div>
             </div>
-            
+
             <h2 className="text-2xl font-bold text-white mt-12 mb-6">Follow Me</h2>
             <div className="flex gap-4">
-              <a href="https://linkedin.com/in/bipronath-saha" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-dark-800 rounded-lg flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
+              <a href="https://linkedin.com/in/bipronath-saha" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="w-12 h-12 bg-dark-800 rounded-lg flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
                 <FaLinkedin size={20} />
               </a>
-              <a href="https://github.com/BipronathSaha12" target="_blank" rel="noopener noreferrer" className="w-12 h-12 bg-dark-800 rounded-lg flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
+              <a href="https://github.com/BipronathSaha12" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="w-12 h-12 bg-dark-800 rounded-lg flex items-center justify-center text-white hover:bg-primary-500 transition-colors">
                 <FaGithub size={20} />
               </a>
             </div>
-          </motion.div>
+          </div>
 
           {/* Contact Form */}
-          <motion.div 
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-            className="bg-dark-800 p-8 rounded-xl border border-dark-700"
-          >
+          <div className="bg-dark-800 p-8 rounded-xl border border-dark-700 hero-reveal">
             <h2 className="text-2xl font-bold text-white mb-6">Send Me a Message</h2>
             <form onSubmit={handleSubmit} className="space-y-6">
               <div className="grid md:grid-cols-2 gap-6">
@@ -127,28 +113,28 @@ const Contact = () => {
                   <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors" />
                 </div>
               </div>
-              
+
               <div>
                 <label htmlFor="subject" className="block text-sm font-medium text-gray-400 mb-2">Subject</label>
                 <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} required className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors" />
               </div>
-              
+
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2">Message</label>
                 <textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={5} className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors resize-none"></textarea>
               </div>
-              
+
               <button type="submit" className="w-full bg-primary-500 text-white font-bold rounded-lg px-4 py-3 hover:bg-primary-600 transition-colors">
                 Send Message
               </button>
-              
+
               {status && (
                 <p className={`text-center font-medium ${status.includes('success') ? 'text-green-500' : 'text-primary-500'}`}>
                   {status}
                 </p>
               )}
             </form>
-          </motion.div>
+          </div>
         </div>
       </div>
     </div>

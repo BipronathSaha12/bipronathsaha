@@ -17,6 +17,41 @@
   }
 }
 
+/* Compositor-only entrance reveal without blocking LCP/visibility */
+@keyframes revealSlide {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-reveal,
+.card-enter {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-reveal {
+    animation: revealSlide 0.25s ease-out both;
+  }
+  .card-enter {
+    animation: revealSlide 0.2s ease-out both;
+  }
+}
+
+/* Defer layout/paint for offscreen sections and trailing project cards */
+.below-fold-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+.project-card-cv {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;

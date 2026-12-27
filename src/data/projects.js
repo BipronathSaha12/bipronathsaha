@@ -1,4 +1,19 @@
-
+import jobTrailImg from '../assets/img/projects/JobTrail.webp';
+import nexusImg from '../assets/img/projects/nexus.webp';
+import emotiSenseImg from '../assets/img/projects/EmotiSence.webp';
+import cipherVaultImg from '../assets/img/projects/ciphervault.webp';
+import cardioSenseImg from '../assets/img/projects/cardiosense.webp';
+import powerGuardImg from '../assets/img/projects/PowerGuard.webp';
+import eventFlowImg from '../assets/img/projects/EventFlow.webp';
+import pricePulseImg from '../assets/img/projects/PricePulse.webp';
+import prismaAiImg from '../assets/img/projects/prismaAI.webp';
+import nexaChatImg from '../assets/img/projects/nexachat.webp';
+import lexiDeckImg from '../assets/img/projects/lexideck.webp';
+import folioVerseImg from '../assets/img/projects/folioverse.webp';
+import mediCareImg from '../assets/img/projects/MediCare.webp';
+import rumImg from '../assets/img/projects/rum.webp';
+import voltGridImg from '../assets/img/projects/voltgrid.webp';
+import mojoImg from '../assets/img/projects/mojo.webp';
 
 export const projects = [
   {
@@ -10,7 +25,9 @@ export const projects = [
     githubFrontend: "https://github.com/BipronathSaha12/jobtrail-frontend",
     githubBackend: "https://github.com/BipronathSaha12/jobtrail-backend",
     liveDemo: "https://jobtrail-frontend-one.vercel.app/",
-    image: "/assets/img/projects/JobTrail.png",
+    image: jobTrailImg,
+    imageWidth: 800,
+    imageHeight: 713,
     color: "from-blue-500/20 to-blue-600/20",
     iconColor: "text-blue-500",
     featured: true
@@ -23,7 +40,9 @@ export const projects = [
     tech: ["React.Js", "TailwindCSS", "Vercel"],
     github: "https://github.com/BipronathSaha12/nexus-explorer",
     liveDemo: "https://nexus-explorer-csw9.vercel.app/",
-    image: "/assets/img/projects/nexus.png",
+    image: nexusImg,
+    imageWidth: 800,
+    imageHeight: 393,
     color: "from-indigo-500/20 to-indigo-600/20",
     iconColor: "text-indigo-500",
     featured: true
@@ -35,7 +54,9 @@ export const projects = [
     category: "Python",
     tech: ["Python", "AI/ML", "OpenCV"],
     github: "https://github.com/BipronathSaha12/EmotiSense-AI",
-    image: "/assets/img/projects/EmotiSence.png",
+    image: emotiSenseImg,
+    imageWidth: 800,
+    imageHeight: 644,
     color: "from-green-500/20 to-green-600/20",
     iconColor: "text-green-500",
     featured: true
@@ -47,7 +68,9 @@ export const projects = [
     category: "Python",
     tech: ["Python", "Security", "AES-256"],
     github: "https://github.com/BipronathSaha12/CipherVault",
-    image: "/assets/img/projects/ciphervault.png",
+    image: cipherVaultImg,
+    imageWidth: 555,
+    imageHeight: 466,
     color: "from-pink-500/20 to-pink-600/20",
     iconColor: "text-pink-500",
     featured: false
@@ -59,7 +82,9 @@ export const projects = [
     category: "Arduino",
     tech: ["ESP32", "IoT", "Healthcare"],
     github: "https://github.com/BipronathSaha12/CardioSense",
-    image: "/assets/img/projects/cardiosense.png",
+    image: cardioSenseImg,
+    imageWidth: 701,
+    imageHeight: 643,
     color: "from-red-500/20 to-red-600/20",
     iconColor: "text-red-500",
     featured: false
@@ -71,12 +96,13 @@ export const projects = [
     category: "Arduino",
     tech: ["Arduino", "C++"],
     github: "https://github.com/BipronathSaha12/PowerGuard",
-    image: "/assets/img/projects/PowerGuard.png",
+    image: powerGuardImg,
+    imageWidth: 800,
+    imageHeight: 450,
     color: "from-yellow-500/20 to-yellow-600/20",
     iconColor: "text-yellow-500",
     featured: false
   },
-
   {
     id: 7,
     title: "EventFlow — Event Booking & Ticket Management Platform",
@@ -85,7 +111,9 @@ export const projects = [
     tech: ["React", "Django", "Web App"],
     github: "https://github.com/BipronathSaha12/EventFlow",
     liveDemo: "https://event-flow-ruddy.vercel.app/",
-    image: "/assets/img/projects/EventFlow.png",
+    image: eventFlowImg,
+    imageWidth: 800,
+    imageHeight: 362,
     color: "from-teal-500/20 to-teal-600/20",
     iconColor: "text-teal-500",
     featured: false
@@ -97,7 +125,9 @@ export const projects = [
     category: "Python",
     tech: ["Django", "Web Scraping"],
     github: "https://github.com/BipronathSaha12/PricePulse",
-    image: "/assets/img/projects/PricePulse.png",
+    image: pricePulseImg,
+    imageWidth: 800,
+    imageHeight: 396,
     color: "from-orange-500/20 to-orange-600/20",
     iconColor: "text-orange-500",
     featured: false
@@ -110,7 +140,9 @@ export const projects = [
     tech: ["React.JS", "Django", "Tailwind CSS", "PostgreSQL", "Render", "Vercel"],
     github: "https://github.com/BipronathSaha12/prisma-ai",
     liveDemo: "https://prisma-ai-one.vercel.app/",
-    image: "/assets/img/projects/prismaAI.png",
+    image: prismaAiImg,
+    imageWidth: 800,
+    imageHeight: 362,
     color: "from-purple-500/20 to-purple-600/20",
     iconColor: "text-purple-500",
     featured: true
@@ -123,7 +155,9 @@ export const projects = [
     tech: ["React.Js", "Django", "Tailwind CSS", "PostgreSQL", "Vercel", "Render"],
     github: "https://github.com/BipronathSaha12/nexachat",
     liveDemo: "https://nexachat-zeta.vercel.app/",
-    image: "/assets/img/projects/nexachat.png",
+    image: nexaChatImg,
+    imageWidth: 800,
+    imageHeight: 362,
     color: "from-blue-500/20 to-blue-600/20",
     iconColor: "text-blue-500",
     featured: true
@@ -137,7 +171,9 @@ export const projects = [
     githubFrontend: "https://github.com/BipronathSaha12/lexideck-frontend",
     githubBackend: "https://github.com/BipronathSaha12/lexideck-backend",
     liveDemo: "https://lexideck-frontend.vercel.app/",
-    image: "/assets/img/projects/lexideck.png",
+    image: lexiDeckImg,
+    imageWidth: 800,
+    imageHeight: 367,
     color: "from-emerald-500/20 to-emerald-600/20",
     iconColor: "text-emerald-500",
     featured: true
@@ -150,7 +186,9 @@ export const projects = [
     tech: ["React", "Django REST Framework", "Tailwind CSS", "PostgreSQL", "Vercel", "Render"],
     github: "https://github.com/BipronathSaha12/FolioVerse",
     liveDemo: "https://folio-verse-three.vercel.app/",
-    image: "/assets/img/projects/folioverse.png",
+    image: folioVerseImg,
+    imageWidth: 800,
+    imageHeight: 389,
     color: "from-indigo-500/20 to-purple-600/20",
     iconColor: "text-indigo-500",
     featured: true
@@ -163,7 +201,9 @@ export const projects = [
     tech: ["React 19", "Vite", "Tailwind CSS", "Vercel"],
     github: "https://github.com/BipronathSaha12/MediCare-Clinic",
     liveDemo: "https://medi-care-clinic-eight.vercel.app/",
-    image: "/assets/img/projects/MediCare.png",
+    image: mediCareImg,
+    imageWidth: 800,
+    imageHeight: 361,
     color: "from-teal-500/20 to-emerald-600/20",
     iconColor: "text-teal-500",
     featured: true
@@ -176,7 +216,9 @@ export const projects = [
     tech: ["React", "Django REST Framework", "Tailwind CSS", "PostgreSQL", "SSLCommerz", "Vercel", "Render"],
     github: "https://github.com/BipronathSaha12/rum-management-system",
     liveDemo: "https://rum-management-system-jbjq.vercel.app/",
-    image: "/assets/img/projects/rum.png",
+    image: rumImg,
+    imageWidth: 800,
+    imageHeight: 372,
     color: "from-sky-500/20 to-blue-600/20",
     iconColor: "text-sky-500",
     featured: true
@@ -189,7 +231,9 @@ export const projects = [
     tech: ["React", "Django REST Framework", "Tailwind CSS", "PostgreSQL", "Stripe", "Vercel", "Render"],
     github: "https://github.com/BipronathSaha12/voltgrid",
     liveDemo: "https://voltgrid-murex.vercel.app/",
-    image: "/assets/img/projects/voltgrid.png",
+    image: voltGridImg,
+    imageWidth: 800,
+    imageHeight: 404,
     color: "from-sky-500/20 to-blue-600/20",
     iconColor: "text-sky-500",
     featured: true
@@ -202,7 +246,9 @@ export const projects = [
     tech: ["MongoDB", "Express.js", "React", "Node.js", "Tailwind CSS", "Stripe", "Socket.io"],
     github: "https://github.com/BipronathSaha12/mojopizza",
     liveDemo: "https://mojopizza.vercel.app/",
-    image: "/assets/img/projects/mojo.png",
+    image: mojoImg,
+    imageWidth: 800,
+    imageHeight: 363,
     color: "from-orange-500/20 to-red-600/20",
     iconColor: "text-orange-500",
     featured: true

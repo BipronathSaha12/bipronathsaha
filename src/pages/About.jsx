@@ -1,40 +1,35 @@
-import { motion } from 'framer-motion';
-import { FaGraduationCap, FaBriefcase, FaCertificate } from 'react-icons/fa';
+import { FaGraduationCap, FaBriefcase } from '../components/Icons';
+import biproImg from '../assets/img/bipro.webp';
 
 const About = () => {
   return (
     <div className="pt-32 pb-20 bg-dark-900 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center mb-16"
-        >
+        <div className="text-center mb-16 hero-reveal">
           <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">
             About <span className="text-primary-500">Me</span>
           </h1>
           <p className="text-gray-400 max-w-2xl mx-auto">
             My journey, experience, and what drives me as a developer.
           </p>
-        </motion.div>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2 }}
-            className="relative"
-          >
+          <div className="relative hero-reveal">
             <div className="w-64 h-64 md:w-80 md:h-80 mx-auto rounded-full overflow-hidden border-4 border-primary-500 shadow-xl shadow-primary-500/20">
-              <img src={`${import.meta.env.BASE_URL}assets/img/bipro.jpeg`} alt="Bipronath Saha" className="w-full h-full object-cover object-top" onError={(e) => { e.target.src = 'https://via.placeholder.com/400'; }} />
+              <img
+                src={biproImg}
+                alt="Bipronath Saha"
+                width={640}
+                height={960}
+                decoding="async"
+                {...{ fetchpriority: 'high' }}
+                className="w-full h-full object-cover object-top"
+              />
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.3 }}
-          >
+          <div className="hero-reveal">
             <h2 className="text-3xl font-bold text-white mb-6">Hello! I'm Bipronath Saha</h2>
             <div className="space-y-4 text-gray-400 leading-relaxed">
               <p>
@@ -55,12 +50,12 @@ const About = () => {
             <a href="https://drive.google.com/file/d/1X82dlQkVTCh17xt9diJCZLliuaVT8aBn/view?usp=drive_link" target="_blank" rel="noopener noreferrer" className="inline-block mt-8 px-8 py-3 bg-primary-500 text-white rounded-lg font-semibold hover:bg-primary-600 transition-colors shadow-lg">
               Download Resume
             </a>
-          </motion.div>
+          </div>
         </div>
 
         {/* Timeline Section */}
-        <div className="grid md:grid-cols-2 gap-12">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}>
+        <div className="grid md:grid-cols-2 gap-12 below-fold-section">
+          <div>
             <h3 className="text-2xl font-bold text-white mb-8 flex items-center">
               <FaGraduationCap className="text-primary-500 mr-3" /> Education
             </h3>
@@ -72,9 +67,9 @@ const About = () => {
                 <p className="text-gray-400 text-sm">Graduated with honors, focusing on electronics, embedded systems, and programming fundamentals.</p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}>
+          <div>
             <h3 className="text-2xl font-bold text-white mb-8 flex items-center">
               <FaBriefcase className="text-primary-500 mr-3" /> Experience
             </h3>
@@ -98,7 +93,7 @@ const About = () => {
                 <p className="text-gray-400 text-sm">Worked with C++ and completed university-grade projects, laying down a strong programming foundation.</p>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </div>

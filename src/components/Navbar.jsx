@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { FaBars, FaTimes, FaMoon, FaSun } from 'react-icons/fa';
+import { FaBars, FaTimes, FaMoon, FaSun } from './Icons';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -27,7 +27,7 @@ const Navbar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -45,20 +45,21 @@ const Navbar = () => {
           <Link to="/" className="text-2xl font-bold text-white">
             <span className="text-primary-500">&lt;</span>BS<span className="text-primary-500">/&gt;</span>
           </Link>
-          
+
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
-              <NavLink 
-                key={link.name} 
-                to={link.path} 
+              <NavLink
+                key={link.name}
+                to={link.path}
                 end={link.path === '/'}
                 className={({isActive}) => `relative font-medium transition-colors hover:text-primary-500 ${isActive ? 'text-primary-500 after:w-full' : 'text-white after:w-0'} after:content-[''] after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-primary-500 after:transition-all after:duration-300 hover:after:w-full`}
               >
                 {link.name}
               </NavLink>
             ))}
-            <button 
+            <button
               onClick={toggleTheme}
+              aria-label={isLightMode ? 'Switch to dark mode' : 'Switch to light mode'}
               className="p-2 rounded-lg bg-dark-800 hover:bg-dark-700 transition-all duration-300 text-white transform hover:scale-110 active:scale-95 shadow-md"
             >
               {isLightMode ? <FaSun className="text-yellow-500 text-lg" /> : <FaMoon className="text-blue-400 text-lg" />}
@@ -66,14 +67,17 @@ const Navbar = () => {
           </div>
 
           <div className="md:hidden flex items-center space-x-4">
-            <button 
+            <button
               onClick={toggleTheme}
+              aria-label={isLightMode ? 'Switch to dark mode' : 'Switch to light mode'}
               className="p-2 rounded-lg bg-dark-800 hover:bg-dark-700 transition-all duration-300 text-white"
             >
               {isLightMode ? <FaSun className="text-yellow-500" /> : <FaMoon className="text-blue-400" />}
             </button>
-            <button 
+            <button
               className="text-white p-2"
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
               onClick={() => setIsOpen(!isOpen)}
             >
               {isOpen ? <FaTimes size={24} /> : <FaBars size={24} />}
@@ -86,9 +90,9 @@ const Navbar = () => {
       <div className={`md:hidden absolute w-full bg-dark-900/95 backdrop-blur-lg transition-all duration-300 ${isOpen ? 'top-16 opacity-100 visible' : '-top-48 opacity-0 invisible'}`}>
         <div className="px-4 py-4 space-y-3 shadow-lg">
           {navLinks.map((link) => (
-              <NavLink 
-                key={link.name} 
-                to={link.path} 
+              <NavLink
+                key={link.name}
+                to={link.path}
                 end={link.path === '/'}
                 onClick={() => setIsOpen(false)}
                 className={({isActive}) => `block py-2 ${isActive ? 'text-primary-500 font-semibold' : 'text-white'} hover:text-primary-500 transition-colors`}

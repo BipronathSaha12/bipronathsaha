@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
-import { FaLinkedin, FaGithub, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa';
+import { FaLinkedin, FaGithub, FaEnvelope, FaMapMarkerAlt } from './Icons';
 
 const Footer = () => {
   return (
-    <footer className="bg-dark-900 py-12 border-t border-dark-800">
+    <footer className="bg-dark-900 py-12 border-t border-dark-800 below-fold-section">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid md:grid-cols-3 gap-8">
           <div>
@@ -14,10 +14,10 @@ const Footer = () => {
               Full Stack Web Developer based in Bangladesh.
             </p>
             <div className="flex gap-4 mt-4">
-              <a href="https://linkedin.com/in/bipronath-saha" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary-500 transition-colors text-xl">
+              <a href="https://linkedin.com/in/bipronath-saha" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="text-gray-400 hover:text-primary-500 transition-colors text-xl">
                 <FaLinkedin />
               </a>
-              <a href="https://github.com/BipronathSaha12" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary-500 transition-colors text-xl">
+              <a href="https://github.com/BipronathSaha12" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="text-gray-400 hover:text-primary-500 transition-colors text-xl">
                 <FaGithub />
               </a>
             </div>
