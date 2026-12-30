@@ -44,7 +44,7 @@ const Footer = () => {
 
         <div className="border-t border-dark-800 mt-8 pt-8 text-center">
           <p className="text-gray-400">
-            &copy; {new Date().getFullYear()} Bipronath Saha. All rights reserved.
+            &copy; 2025 Bipronath Saha. All rights reserved.
           </p>
         </div>
       </div>

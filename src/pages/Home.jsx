@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { TypeAnimation } from 'react-type-animation';
 import {
@@ -25,8 +25,18 @@ import {
 import ProjectCard from '../components/ProjectCard';
 import { projects } from '../data/projects';
 
+const STATS = [
+  { icon: FaCode, target: 5, suffix: '+ Years', desc: 'Experience' },
+  { icon: FaProjectDiagram, target: 30, suffix: '+', desc: 'Projects' },
+  { icon: FaUsers, target: 25, suffix: '+', desc: 'Happy Clients' },
+  { icon: FaAward, target: 5, suffix: '+', desc: 'Awards' },
+];
+
 const Home = () => {
   const [isMounted, setIsMounted] = useState(false);
+  const [countProgress, setCountProgress] = useState(1);
+  const statsRef = useRef(null);
+  const hasAnimatedRef = useRef(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -37,7 +47,51 @@ const Home = () => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onChange = (e) => setPrefersReducedMotion(e.matches);
     mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
+
+    let rafId;
+    let observer;
+
+    if (!mq.matches && typeof IntersectionObserver !== 'undefined' && statsRef.current) {
+      setCountProgress(0);
+
+      const startCountUp = () => {
+        if (hasAnimatedRef.current) return;
+        hasAnimatedRef.current = true;
+        const duration = 1400;
+        const start = performance.now();
+
+        const tick = (now) => {
+          const elapsed = now - start;
+          const t = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          setCountProgress(eased);
+          if (t < 1) {
+            rafId = requestAnimationFrame(tick);
+          } else {
+            setCountProgress(1);
+          }
+        };
+
+        rafId = requestAnimationFrame(tick);
+      };
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            startCountUp();
+            observer.disconnect();
+          }
+        },
+        { threshold: 0.25 }
+      );
+      observer.observe(statsRef.current);
+    }
+
+    return () => {
+      mq.removeEventListener('change', onChange);
+      observer?.disconnect();
+      if (rafId !== undefined) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const featuredProjects = projects
@@ -122,19 +176,19 @@ const Home = () => {
                 Learn More &rarr;
               </Link>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { icon: FaCode, title: "5+ Years", desc: "Experience" },
-                { icon: FaProjectDiagram, title: `${projects.length}+`, desc: "Projects" },
-                { icon: FaUsers, title: "20+", desc: "Happy Clients" },
-                { icon: FaAward, title: "5+", desc: "Awards" },
-              ].map((stat, i) => (
-                <div key={i} className="bg-dark-700 p-6 rounded-xl text-center hover:-translate-y-2 transition-transform duration-300">
-                  <stat.icon className="text-4xl text-primary-500 mx-auto mb-4" />
-                  <h3 className="text-white font-bold text-xl">{stat.title}</h3>
-                  <p className="text-gray-400 text-sm">{stat.desc}</p>
-                </div>
-              ))}
+            <div ref={statsRef} className="grid grid-cols-2 gap-4">
+              {STATS.map((stat, i) => {
+                const value = Math.round(stat.target * countProgress);
+                return (
+                  <div key={i} className="bg-dark-700 p-6 rounded-xl text-center hover:-translate-y-2 transition-transform duration-300">
+                    <stat.icon className="text-4xl text-primary-500 mx-auto mb-4" />
+                    <h3 className="text-white font-bold text-xl tabular-nums">
+                      {`${value}${stat.suffix}`}
+                    </h3>
+                    <p className="text-gray-400 text-sm">{stat.desc}</p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
