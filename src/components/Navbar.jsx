@@ -11,9 +11,11 @@ const Navbar = () => {
 
   useEffect(() => {
     if (isLightMode) {
+      document.documentElement.classList.add('light-mode');
       document.body.classList.add('light-mode');
       localStorage.setItem('theme', 'light');
     } else {
+      document.documentElement.classList.remove('light-mode');
       document.body.classList.remove('light-mode');
       localStorage.setItem('theme', 'dark');
     }
@@ -87,7 +89,7 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Menu */}
-      <div className={`md:hidden absolute w-full bg-dark-900/95 backdrop-blur-lg transition-all duration-300 ${isOpen ? 'top-16 opacity-100 visible' : '-top-48 opacity-0 invisible'}`}>
+      <div className={`md:hidden absolute w-full bg-dark-900/95 backdrop-blur-lg transition-all duration-300 ${isOpen ? 'top-16 opacity-100 visible' : '-top-48 opacity-0 invisible pointer-events-none'}`}>
         <div className="px-4 py-4 space-y-3 shadow-lg">
           {navLinks.map((link) => (
               <NavLink

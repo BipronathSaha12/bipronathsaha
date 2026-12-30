@@ -30,7 +30,7 @@ export const projects = [
     imageHeight: 713,
     color: "from-blue-500/20 to-blue-600/20",
     iconColor: "text-blue-500",
-    featured: true
+    featured: false
   },
   {
     id: 2,
@@ -45,7 +45,7 @@ export const projects = [
     imageHeight: 393,
     color: "from-indigo-500/20 to-indigo-600/20",
     iconColor: "text-indigo-500",
-    featured: true
+    featured: false
   },
   {
     id: 3,
@@ -145,7 +145,7 @@ export const projects = [
     imageHeight: 362,
     color: "from-purple-500/20 to-purple-600/20",
     iconColor: "text-purple-500",
-    featured: true
+    featured: false
   },
   {
     id: 10,
@@ -160,7 +160,7 @@ export const projects = [
     imageHeight: 362,
     color: "from-blue-500/20 to-blue-600/20",
     iconColor: "text-blue-500",
-    featured: true
+    featured: false
   },
   {
     id: 11,
@@ -176,7 +176,7 @@ export const projects = [
     imageHeight: 367,
     color: "from-emerald-500/20 to-emerald-600/20",
     iconColor: "text-emerald-500",
-    featured: true
+    featured: false
   },
   {
     id: 12,
