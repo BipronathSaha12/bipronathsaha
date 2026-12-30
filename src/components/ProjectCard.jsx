@@ -13,7 +13,7 @@ const ProjectCard = ({ project, index = 0, eagerCount = 0, isFeatured = false })
         {project.image && (
           <img
             src={project.image}
-            alt={project.title}
+            alt={`${project.title} — ${project.category} project preview`}
             width={project.imageWidth}
             height={project.imageHeight}
             loading={isEager ? 'eager' : 'lazy'}

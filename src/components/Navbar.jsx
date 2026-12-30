@@ -6,7 +6,12 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isLightMode, setIsLightMode] = useState(() => {
-    return localStorage.getItem('theme') === 'light';
+    if (typeof window === 'undefined') return false;
+    try {
+      return localStorage.getItem('theme') === 'light';
+    } catch {
+      return false;
+    }
   });
 
   useEffect(() => {

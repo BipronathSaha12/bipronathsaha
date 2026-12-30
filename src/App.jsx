@@ -1,18 +1,46 @@
 import { Component, lazy, Suspense, useEffect } from 'react';
-import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import Home from './pages/Home';
+import { SITE_URL, getSeoForPath } from './data/seo';
 
 const About = lazy(() => import('./pages/About'));
 const Projects = lazy(() => import('./pages/Projects'));
 const Contact = lazy(() => import('./pages/Contact'));
 
-function ScrollToTop() {
+function updateMetaTag(selector, attr, value) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
+function RouteEffects() {
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+
   useEffect(() => {
+    // Support legacy HashRouter URLs (e.g. /#/projects -> /projects)
+    if (window.location.hash && window.location.hash.startsWith('#/')) {
+      const target = window.location.hash.slice(1);
+      navigate(target, { replace: true });
+      return;
+    }
+
     window.scrollTo(0, 0);
-  }, [pathname]);
+
+    const seo = getSeoForPath(pathname);
+    const canonicalUrl = `${SITE_URL}${seo.path === '/' ? '/' : seo.path}`;
+
+    document.title = seo.title;
+    updateMetaTag('meta[name="description"]', 'content', seo.description);
+    updateMetaTag('link[rel="canonical"]', 'href', canonicalUrl);
+    updateMetaTag('meta[property="og:title"]', 'content', seo.title);
+    updateMetaTag('meta[property="og:description"]', 'content', seo.description);
+    updateMetaTag('meta[property="og:url"]', 'content', canonicalUrl);
+    updateMetaTag('meta[name="twitter:title"]', 'content', seo.title);
+    updateMetaTag('meta[name="twitter:description"]', 'content', seo.description);
+  }, [pathname, navigate]);
+
   return null;
 }
 
@@ -58,26 +86,35 @@ function RouteFallback() {
   );
 }
 
-function App() {
+export function AppLayout({ children }) {
   return (
-    <Router>
-      <ScrollToTop />
-      <div className="flex flex-col min-h-screen">
-        <Navbar />
-        <main className="flex-grow">
-          <RouteErrorBoundary>
-            <Suspense fallback={<RouteFallback />}>
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/projects" element={<Projects />} />
-                <Route path="/contact" element={<Contact />} />
-              </Routes>
-            </Suspense>
-          </RouteErrorBoundary>
-        </main>
-        <Footer />
-      </div>
+    <div className="flex flex-col min-h-screen">
+      <Navbar />
+      <main className="flex-grow">{children}</main>
+      <Footer />
+    </div>
+  );
+}
+
+function App() {
+  const basePath = import.meta.env.BASE_URL.replace(/\/+$/, '') || '/';
+
+  return (
+    <Router basename={basePath}>
+      <RouteEffects />
+      <AppLayout>
+        <RouteErrorBoundary>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/projects" element={<Projects />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </Suspense>
+        </RouteErrorBoundary>
+      </AppLayout>
     </Router>
   );
 }

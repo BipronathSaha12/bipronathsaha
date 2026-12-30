@@ -26,12 +26,14 @@ import ProjectCard from '../components/ProjectCard';
 import { projects } from '../data/projects';
 
 const Home = () => {
+  const [isMounted, setIsMounted] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
     typeof window !== 'undefined' &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
 
   useEffect(() => {
+    setIsMounted(true);
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     const onChange = (e) => setPrefersReducedMotion(e.matches);
     mq.addEventListener('change', onChange);
@@ -61,7 +63,7 @@ const Home = () => {
           </h1>
 
           <div className="text-2xl md:text-3xl lg:text-4xl text-gray-300 mb-8 font-semibold min-h-[3rem] flex items-center justify-center">
-            {prefersReducedMotion ? (
+            {!isMounted || prefersReducedMotion ? (
               <span className="text-primary-400">Full Stack Web Developer</span>
             ) : (
               <TypeAnimation
