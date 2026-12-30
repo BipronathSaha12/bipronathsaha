@@ -1,15 +1,29 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { FaEnvelope, FaMapMarkerAlt, FaLinkedin, FaGithub } from '../components/Icons';
+
+const COOLDOWN_MS = 30000;
+const MIN_FILL_MS = 2000;
+const COOLDOWN_STORAGE_KEY = 'contact_last_submit_at';
+
+// Configure VITE_CONTACT_ENDPOINT with your FormSubmit random token URL to avoid exposing an email in the endpoint.
+const CONTACT_ENDPOINT =
+  import.meta.env.VITE_CONTACT_ENDPOINT ||
+  ['https://formsubmit.co/ajax/', 'bipronathsaha', '@', 'gmail.com'].join('');
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Contact = () => {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
+    _honey: '',
   });
 
   const [status, setStatus] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const mountedAtRef = useRef(Date.now());
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -17,34 +31,75 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    // Silent drop if bot fills hidden honeypot or submits faster than a human
+    if (formData._honey.trim() !== '' || Date.now() - mountedAtRef.current < MIN_FILL_MS) {
+      setStatus('Message sent successfully!');
+      setFormData({ name: '', email: '', subject: '', message: '', _honey: '' });
+      return;
+    }
+
+    try {
+      const lastSubmit = Number(sessionStorage.getItem(COOLDOWN_STORAGE_KEY) || 0);
+      const remainingMs = COOLDOWN_MS - (Date.now() - lastSubmit);
+      if (remainingMs > 0) {
+        const waitSec = Math.ceil(remainingMs / 1000);
+        setStatus(`Please wait ${waitSec}s before sending another message.`);
+        return;
+      }
+    } catch {
+      // Ignore sessionStorage errors in restricted browsing modes
+    }
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const subject = formData.subject.trim();
+    const message = formData.message.trim();
+
+    if (!name || !EMAIL_PATTERN.test(email) || !subject || !message) {
+      setStatus('Please enter valid details in all fields.');
+      return;
+    }
+
+    setIsSubmitting(true);
     setStatus('Sending...');
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/bipronathsaha@gmail.com", {
-        method: "POST",
+      const response = await fetch(CONTACT_ENDPOINT, {
+        method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          Accept: 'application/json',
         },
         body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message
-        })
+          name,
+          email,
+          subject,
+          message,
+          _honey: formData._honey,
+          _template: 'table',
+        }),
       });
 
       if (response.ok) {
+        try {
+          sessionStorage.setItem(COOLDOWN_STORAGE_KEY, String(Date.now()));
+        } catch {
+          // Ignore sessionStorage errors
+        }
         setStatus('Message sent successfully!');
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setFormData({ name: '', email: '', subject: '', message: '', _honey: '' });
         setTimeout(() => setStatus(''), 5000);
       } else {
         setStatus('Failed to send message. Please try again.');
         setTimeout(() => setStatus(''), 5000);
       }
-    } catch (error) {
+    } catch {
       setStatus('An error occurred. Please try again later.');
       setTimeout(() => setStatus(''), 5000);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -103,29 +158,41 @@ const Contact = () => {
           <div className="bg-dark-800 p-8 rounded-xl border border-dark-700 hero-reveal">
             <h2 className="text-2xl font-bold text-white mb-6">Send Me a Message</h2>
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Honeypot field to catch automated spam bots */}
+              <input
+                type="text"
+                name="_honey"
+                value={formData._honey}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="hidden"
+              />
+
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
                   <label htmlFor="name" className="block text-sm font-medium text-gray-400 mb-2">Your Name</label>
-                  <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors" />
+                  <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} maxLength={100} required className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors" />
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-sm font-medium text-gray-400 mb-2">Your Email</label>
-                  <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} required className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors" />
+                  <input type="email" id="email" name="email" value={formData.email} onChange={handleChange} maxLength={150} required className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors" />
                 </div>
               </div>
 
               <div>
                 <label htmlFor="subject" className="block text-sm font-medium text-gray-400 mb-2">Subject</label>
-                <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} required className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors" />
+                <input type="text" id="subject" name="subject" value={formData.subject} onChange={handleChange} maxLength={150} required className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors" />
               </div>
 
               <div>
                 <label htmlFor="message" className="block text-sm font-medium text-gray-400 mb-2">Message</label>
-                <textarea id="message" name="message" value={formData.message} onChange={handleChange} required rows={5} className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors resize-none"></textarea>
+                <textarea id="message" name="message" value={formData.message} onChange={handleChange} maxLength={2000} required rows={5} className="w-full bg-dark-900 border border-dark-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary-500 transition-colors resize-none"></textarea>
               </div>
 
-              <button type="submit" className="w-full bg-primary-500 text-white font-bold rounded-lg px-4 py-3 hover:bg-primary-600 transition-colors">
-                Send Message
+              <button type="submit" disabled={isSubmitting} className="w-full bg-primary-500 text-white font-bold rounded-lg px-4 py-3 hover:bg-primary-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed">
+                {isSubmitting ? 'Sending...' : 'Send Message'}
               </button>
 
               {status && (

@@ -13,13 +13,7 @@
     <link rel="icon" type="image/svg+xml" href="/src/assets/img/favicon.svg" />
 
     <!-- Prevent theme flash before CSS/JS loads -->
-    <script>
-      try {
-        if (localStorage.getItem('theme') === 'light') {
-          document.documentElement.classList.add('light-mode');
-        }
-      } catch (e) {}
-    </script>
+    <script>try{if(localStorage.getItem('theme')==='light')document.documentElement.classList.add('light-mode')}catch(e){}</script>
 
     <!-- Critical base & pre-hydration hero shell styles for instant first paint -->
     <style>
@@ -184,15 +178,7 @@
         </div>
       </section>
     </div>
-    <script>
-      (function () {
-        var h = window.location.hash;
-        if (h && h !== '#/' && h !== '#') {
-          var r = document.getElementById('root');
-          if (r) r.innerHTML = '';
-        }
-      })();
-    </script>
+    <script>(function(){var h=window.location.hash;if(h&&h!=='#/'&&h!=='#'){var r=document.getElementById('root');if(r)r.innerHTML='';}})();</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
